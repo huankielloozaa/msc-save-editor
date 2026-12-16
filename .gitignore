@@ -1,0 +1,7 @@
+﻿*.exe
+*.o
+build/
+cmake-build-*/
+.vscode/
+.idea/
+data/backup/
