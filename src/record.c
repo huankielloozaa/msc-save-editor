@@ -33,7 +33,7 @@ ValueType detect_type(const unsigned char *data, int size)
     if (has_tag(data, TAG_FLOAT) && size == 9) {
         return TYPE_FLOAT;
     }
-    /* napis: tag, 1 bajt dlugosci, potem znaki */
+
     if (has_tag(data, TAG_STRING) && size >= 6 && data[5] == size - 6) {
         return TYPE_STRING;
     }
