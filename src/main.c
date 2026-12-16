@@ -1,37 +1,51 @@
 #include <stdio.h>
 #include "list.h"
+#include "save_io.h"
 
-int main(void)
+int main(int argc, char *argv[])
 {
-    
-    unsigned char bool_data[6]  = {0xFF, 0x9C, 0x7C, 0x4D, 0xAD, 0x00};
-    unsigned char float_data[9] = {0xFF, 0x6B, 0xD7, 0x3E, 0x6E, 0x00, 0x80, 0x3B, 0x45};
-    unsigned char int_data[9]   = {0xFF, 0x56, 0x08, 0xA8, 0xE2, 0x00, 0x00, 0x00, 0x00};
+    if (argc < 2) {
+        printf("Uzycie: %s plik_zapisu [plik_wyjsciowy]\n", argv[0]);
+        return 1;
+    }
 
     Node *head = NULL;
+    if (load_save(argv[1], &head) == 0) {
+        return 1;
+    }
 
-    list_add_end(&head, 1, "PlayerTattoo", bool_data, 6);
-    list_add_end(&head, 2, "PlayerMoney", float_data, 9);
-    list_add_end(&head, 3, "PlayerCigarettes", int_data, 9);
-
-    printf("Po dodaniu (%d rekordy):\n", list_count(head));
-    list_print(head);
+    printf("Wczytano %d rekordow z pliku %s\n", list_count(head), argv[1]);
 
     
-    if (list_add_end(&head, 2, "Inny", int_data, 9) == 0) {
-        printf("\nNie dodano: numer 2 juz istnieje.\n");
+    int counts[5] = {0, 0, 0, 0, 0};
+    Node *current = head;
+    while (current != NULL) {
+        counts[current->record.type]++;
+        current = current->next;
+    }
+    printf("bool: %d, int: %d, float: %d, string: %d, inne: %d\n",
+           counts[TYPE_BOOL], counts[TYPE_INT], counts[TYPE_FLOAT],
+           counts[TYPE_STRING], counts[TYPE_OTHER]);
+
+    
+    printf("\nPierwsze rekordy:\n");
+    int shown = 0;
+    current = head;
+    while (current != NULL && shown < 5) {
+        printf("%d. %s (typ: %s, bajtow: %d)\n",
+               current->record.id, current->record.name,
+               type_name(current->record.type), current->record.data_size);
+        current = current->next;
+        shown++;
     }
 
-    Node *found = list_find_by_name(head, "PlayerMoney");
-    if (found != NULL) {
-        printf("Znaleziono: %d. %s\n", found->record.id, found->record.name);
+    
+    if (argc >= 3) {
+        if (save_to_file(argv[2], head) == 1) {
+            printf("\nZapisano do pliku %s\n", argv[2]);
+        }
     }
-
-    list_remove_by_id(&head, 2);
-    printf("\nPo usunieciu numeru 2 (%d rekordy):\n", list_count(head));
-    list_print(head);
 
     list_free(&head);
-    printf("\nPo zwolnieniu: %d rekordow.\n", list_count(head));
     return 0;
 }

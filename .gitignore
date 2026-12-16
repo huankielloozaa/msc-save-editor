@@ -6,3 +6,4 @@ cmake-build-*/
 .idea/
 data/backup/
 data/save_*.bin
+out*.bin
