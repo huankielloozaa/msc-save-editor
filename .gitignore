@@ -5,3 +5,4 @@ cmake-build-*/
 .vscode/
 .idea/
 data/backup/
+data/save_*.bin
