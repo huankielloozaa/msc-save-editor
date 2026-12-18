@@ -76,6 +76,23 @@ int record_fill(Record *r, int id, const char *name, const unsigned char *data, 
     return 1;
 }
 
+const unsigned char *type_tag(ValueType type)
+{
+    if (type == TYPE_BOOL) {
+        return TAG_BOOL;
+    }
+    if (type == TYPE_INT) {
+        return TAG_INT;
+    }
+    if (type == TYPE_FLOAT) {
+        return TAG_FLOAT;
+    }
+    if (type == TYPE_STRING) {
+        return TAG_STRING;
+    }
+    return NULL;
+}
+
 void record_clear(Record *r)
 {
     free(r->data);

@@ -20,20 +20,18 @@ typedef struct {
     int data_size;               
 } Record;
 
-
 typedef struct Node {
     Record record;
     struct Node *next;
 } Node;
 
-
 ValueType detect_type(const unsigned char *data, int size);
 
 const char *type_name(ValueType type);
 
+const unsigned char *type_tag(ValueType type);
 
 int record_fill(Record *r, int id, const char *name, const unsigned char *data, int size);
-
 
 void record_clear(Record *r);
 
